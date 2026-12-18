@@ -1,0 +1,17 @@
+import Sarkozy4bRecord
+
+#print axioms Sarkozy4bRecord.paley_chain_3_valid
+#print axioms Sarkozy4bRecord.paley_chain_7_valid
+#print axioms Sarkozy4bRecord.paley_chain_11_valid
+#print axioms Sarkozy4bRecord.paley_chain_31_valid
+#print axioms Sarkozy4bRecord.paley_chain_59_valid
+#print axioms Sarkozy4bRecord.paley_chain_103_valid
+#print axioms Sarkozy4bRecord.paley_chain_lengths
+#print axioms Sarkozy4bRecord.k17_card
+#print axioms Sarkozy4bRecord.k17_strictly_acyclic
+#print axioms Sarkozy4bRecord.k17_zero_same_mod43_edges
+#print axioms Sarkozy4bRecord.budget_sum_strictly_exceeds_alpha
+#print axioms Sarkozy4bRecord.strictly_beats_tir2026_4b
+#print axioms Sarkozy4bRecord.strictly_beats_chen2026
+#print axioms Sarkozy4bRecord.strictly_beats_nutz2026
+#print axioms Sarkozy4bRecord.depth6_cardinality

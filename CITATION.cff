@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+title: "Furstenberg-Sarkozy Constant C_4b >= 0.7580764741243* via Depth-6 (5,43) Kikuchi-Markov Lift and Depth-28 Binary First-Return Dictionary"
+message: "If you use this certificate or verifier, please cite it as below."
+authors:
+  - family-names: "Donahue"
+    given-names: "Alexander Stephen"
+    orcid: "https://orcid.org/0009-0006-8168-9648"
+    affiliation: "0thernes LLC, Spokane, WA, USA"
+version: "1.0.0"
+date-released: "2026-12-18"
+license: "Apache-2.0"
+repository-code: "https://github.com/0thernes/erdos142-sarkozy-4b-record"

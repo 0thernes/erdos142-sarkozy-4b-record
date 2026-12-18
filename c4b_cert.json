@@ -1,0 +1,41 @@
+{
+  "alpha": [
+    7580764741243,
+    10000000000000
+  ],
+  "alpha_decimal": "0.7580764741243",
+  "budget_den": 1000000000000000,
+  "budgets_num": {
+    "3": 181916932389301,
+    "7": 85767316803428,
+    "11": 107202085387966,
+    "31": 89134397750348,
+    "59": 42140255040508,
+    "103": 2363006114016,
+    "5,43": 26495625735499,
+    "19,23": 68133422842417,
+    "binary": 154923432065549
+  },
+  "binary_depth": 28,
+  "binary_leaves": 392,
+  "binary_edges": 49061,
+  "naslund_archive_sha256": "088f7876b76fd83745932beec88548df796ac02a2c3b66907608c79b721a8295",
+  "files": {
+    "source": [
+      "naslund-5a83f417.tex",
+      "4472c9a90c6282fb39e6768929c5a0a6ff28c4ec1f8289c89b4f1e16306881c6"
+    ],
+    "kikuchi_215": [
+      "q215_kikuchi_d6.json",
+      "51a59b80579860c8f32cbb1dbbcd029a4c7cf5e18c80e4bf2dda7c57048f908b"
+    ],
+    "chords_437_gz": [
+      "nested_goal_interleaved_chords.txt.gz",
+      "fcf6ce6dae84fbd54aa2c46be64863fc0027af4cfc95d379164e42cce2370b60"
+    ],
+    "binary_cert": [
+      "binary-return-d28.json",
+      "054d7eb7fb9dabd696b46e2f8192c10dc2e38d2961a110ed91f8c302eaf183bc"
+    ]
+  }
+}
