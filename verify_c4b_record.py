@@ -663,10 +663,10 @@ def main():
     res = verify_all(cert, files_data)
     rej, tot = run_negative_controls(cert, files_data, res["precomp"])
 
-    print("C_4b FURSTENBERG-SARKOZY RECORD VERIFIED (AST-zero-float exact int/Fraction)")
+    print("C_4b FINITE CHECKS PASSED (AST-zero-float exact int/Fraction)")
     print(f"  AST float violations : {ast_viol}")
     print(f"  cert SHA-256         : {cert_sha}")
-    print(f"  certified LB         : alpha = {res['alpha']} = {cert['alpha_decimal']}")
+    print(f"  candidate exponent   : alpha = {res['alpha']} = {cert['alpha_decimal']}")
     print(f"  (5,43) d=6 exact L6  : {res['L6_exact']} (17^6 = 24,137,569 words)")
     print(f"  binary d=28 edges    : {res['bin_edges']} ({cert['binary_leaves']} leaves)")
     print(f"  exact surplus        : {res['surplus']} > 0")

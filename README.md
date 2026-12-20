@@ -1,10 +1,10 @@
-# Furstenberg–Sárközy Lower Bound: $C_{4b} \ge 0.7580764741243^*$
+# Furstenberg–Sárközy candidate exponent 0.7580764741243
 
-Exact AST-zero-float certificate and Zero-Mathlib Lean 4.36.0 companion establishing the candidate unrefereed lower bound
+This study checks finite inputs and a rational budget for the candidate lower bound
 
 $$C_{4b} \ge \frac{7580764741243}{10000000000000} = 0.7580764741243^*$$
 
-for the Furstenberg–Sárközy square-difference-free exponent (Terence Tao's [`optimizationproblems` `4b`](https://teorth.github.io/optimizationproblems/constants/4b.html)), surpassing:
+for the Furstenberg–Sárközy square-difference-free exponent (Terence Tao's [`optimizationproblems` `4b`](https://teorth.github.io/optimizationproblems/constants/4b.html)), with the following differences from fixed reference values.
 - `[Tir2026-4b]` ($0.7580764655425^*$) by `$+8.582e-09$` (`~3,433x` larger than `[Tir2026-4b]`'s `$+2.5 \times 10^{-12}$` margin over `[Chen2026]`),
 - `[Chen2026]` ($0.75807646554^*$) by `$+8.584e-09$`,
 - `[Nutz2026]` ($0.7580758319355759^*$) by `$+6.422e-07$`.
@@ -31,7 +31,7 @@ Building directly on Eric Naslund's nine-component capacity architecture (`naslu
   Independently checks `0` AST float violations (zero float literals/calls, zero `math`/`numpy` imports), all file SHA-256s, all 6 Paley chains, exact $d=1,2,3$ sweep equivalence, the full $24,137,569$-word $d=6$ exact integer sweep, the pinned $(19,23)$ chord moment, the $392$-leaf / `49,061`-edge depth-28 binary dictionary, exact `$2^{160}$`-scale outward-rounded log/power inequalities, strict budget surplus `1183/250000000000000 > 0`, and rejects `7/7` planted-error negative controls.
 - **Zero-Mathlib Lean 4.36.0 (`lean/Sarkozy4bRecord.lean`, `lean/VerifyAxioms.lean`):**
   ```bash
-  cd lean && lake build && lake env lean VerifyAxioms.lean
+  cd lean && lake build && python3 -I -B check_reports.py && lake env leanchecker --fresh Sarkozy4bRecord
   ```
   Formally certifies in the pure Lean 4 kernel (`0 sorry`, `0 native_decide`, zero axioms `[]` on all theorems) all 6 Paley chains, `K17` acyclicity & zero-same-mod-43 structural theorem, the exact nine-component budget surplus, and strict dominance over `[Tir2026-4b]`, `[Chen2026]`, and `[Nutz2026]`. The `$2^{160}$`-scale transcendental/sweep verification resides in `verify_c4b_record.py`, not inside Lean.
 
@@ -39,4 +39,18 @@ Building directly on Eric Naslund's nine-component capacity architecture (`naslu
 
 - **Author:** Alexander Stephen Donahue (`0thernes`, ORCID `0009-0006-8168-9648`, 0thernes LLC, Spokane, WA, USA).
 - **Upstream credits:** Eric Naslund (`naslund-5a83f417.tex`), Lejun Chen (`nested_goal_interleaved_chords.txt.gz`, Apache-2.0), Nakul Tiruviluamala (`sarkozy-c4b`, exact `$2^{160}$` AST-zero-float verifier pattern).
-- **AI-assistance disclosure:** Prepared with AI assistance (Google DeepMind Antigravity) for optimization exploration, code generation, and Lean 4 formalization under the author's full verification and responsibility. All mathematical claims are independently machine-checked by `verify_c4b_record.py` and Lean 4.36.0.
+- **AI-assistance disclosure:** Prepared with AI assistance (Google DeepMind Antigravity) for optimization exploration, code generation, and Lean 4 formalization under the author's full verification and responsibility. The verification code and the Lean companion share numerical inputs. The construction and its application to an asymptotic exponent remain subject to review.
+
+
+## Interpreting the verification
+
+The [Lean replay](lean/check_reports.py) compares all 15 named queries with
+[their output](lean/AXIOMS_OUTPUT.txt), checks the compiler exit code and
+requires a placeholder proof to fail for its intended reason. Six invalid
+transcripts test missing, duplicated, reordered and corrupted results.
+The workflow checks file digests before running the finite verifier.
+
+The identity $17^6=24{,}137{,}569$ specifies the size of the search.
+Its Lean proof does not execute that search. The numerical sweep and analytic
+estimates run in Python. Neither a passing workflow nor the comparison with
+earlier values certifies novelty, peer review or a solution of Erdős #142.

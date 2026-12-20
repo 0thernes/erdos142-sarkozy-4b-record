@@ -1,0 +1,15 @@
+'Sarkozy4bRecord.paley_chain_3_valid' does not depend on any axioms
+'Sarkozy4bRecord.paley_chain_7_valid' does not depend on any axioms
+'Sarkozy4bRecord.paley_chain_11_valid' does not depend on any axioms
+'Sarkozy4bRecord.paley_chain_31_valid' does not depend on any axioms
+'Sarkozy4bRecord.paley_chain_59_valid' does not depend on any axioms
+'Sarkozy4bRecord.paley_chain_103_valid' does not depend on any axioms
+'Sarkozy4bRecord.paley_chain_lengths' does not depend on any axioms
+'Sarkozy4bRecord.k17_card' does not depend on any axioms
+'Sarkozy4bRecord.k17_strictly_acyclic' does not depend on any axioms
+'Sarkozy4bRecord.k17_zero_same_mod43_edges' does not depend on any axioms
+'Sarkozy4bRecord.budget_sum_strictly_exceeds_alpha' does not depend on any axioms
+'Sarkozy4bRecord.strictly_beats_tir2026_4b' does not depend on any axioms
+'Sarkozy4bRecord.strictly_beats_chen2026' does not depend on any axioms
+'Sarkozy4bRecord.strictly_beats_nutz2026' does not depend on any axioms
+'Sarkozy4bRecord.depth6_cardinality' does not depend on any axioms
