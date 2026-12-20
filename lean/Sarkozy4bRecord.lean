@@ -1,6 +1,7 @@
 /-
-Zero-Mathlib Lean 4.36.0 certification for the Furstenberg-Sarkozy lower bound:
-  C_4b >= 7580764741243 / 10000000000000 = 0.7580764741243*
+Finite Lean 4.36.0 checks for a proposed Furstenberg-Sarkozy exponent
+  alpha = 7580764741243 / 10000000000000 = 0.7580764741243.
+The asymptotic lower bound is outside these declarations.
 
 Formally certifies in the pure Lean 4 kernel (zero sorry, zero admit, zero native_decide,
 zero custom axioms):
@@ -16,11 +17,10 @@ zero custom axioms):
 
 Honest scope boundary:
   - This Lean 4 module certifies the discrete Paley-chain validity, K_17 DAG acyclicity and
-    zero-same-mod-43 structural theorem, rational budget surplus, and record dominance.
+    zero-same-mod-43 structural theorem, rational budget surplus and fixed comparisons.
   - The 2^160-scale outward-rounded log/power inequalities, 24,137,569-word exact integer
     recursive sweep on K_17^6, doubled (19, 23) chord moment, and 392-leaf depth-28 binary
-    first-return dictionary verification are independently checked in pure AST-zero-float
-    Python stdlib by `verify_c4b_record.py` (0 float violations, 7/7 negative controls rejected).
+    first-return dictionary verification run in Python. The grouped chord data are inputs.
 
 Author: Alexander Stephen Donahue (ORCID: 0009-0006-8168-9648)
 License: Apache-2.0
@@ -33,7 +33,7 @@ def isNonzeroQR (p d : Nat) : Bool :=
   let r := d % p
   r != 0 && (List.range p).any (fun t => (t * t) % p == r)
 
-/-- Checks that every strictly increasing pair `(x, y)` in a chain has `(y - x) mod p` in QR_p. -/
+/-- Test each ordered pair of entries at indices i < j for a nonzero square forward difference. -/
 def validPaleyChain (p : Nat) : List Nat → Bool
   | [] => true
   | x :: xs =>
@@ -104,7 +104,7 @@ def fBin   : Nat := 154923432065549
 
 def totalBudgetNum : Nat := f3 + f7 + f11 + f31 + f59 + f103 + f215 + f437 + fBin
 
-/-- Certified lower bound `alpha = alphaNum / alphaDen = 0.7580764741243`. -/
+/-- Candidate exponent for the finite comparisons. -/
 def alphaNum : Nat := 7580764741243
 def alphaDen : Nat := 10000000000000
 

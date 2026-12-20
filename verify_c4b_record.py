@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-AST-zero-float exact-integer verifier for the Furstenberg-Sarkozy lower bound C_4b.
+Finite checks for a candidate Furstenberg-Sarkozy exponent.
 
 Independently checks in pure Python stdlib (int + Fraction only, zero float literals/calls,
 zero math/numpy import):
@@ -20,7 +20,10 @@ zero math/numpy import):
   5. Dictionary completeness and all directed 2-adic constraints for the 392-leaf depth-28
      binary first-return dictionary and exact 2^160 binary return moment > 1,
   6. Strict rational budget inequality sum(f_m) > alpha,
-  7. 7/7 planted-error adversarial negative controls rejected + self-AST zero-float check.
+  7. Negative controls with expected diagnostics and an AST check for floating-point syntax.
+
+The grouped chords are supplied data. This script does not reconstruct their schedule
+or establish the transfer from finite components to square-difference-free sets.
 """
 
 import ast
@@ -42,6 +45,69 @@ if not __debug__:
     raise RuntimeError("Assertions (-O disabled) are required for exact verification.")
 
 SCALE = 1 << 160
+PRIMES = (3, 7, 11, 31, 59, 103)
+COMPONENTS = {str(p) for p in PRIMES} | {"5,43", "19,23", "binary"}
+INPUTS = {
+    "source": "naslund-5a83f417.tex",
+    "kikuchi_215": "q215_kikuchi_d6.json",
+    "chords_437_gz": "nested_goal_interleaved_chords.txt.gz",
+    "binary_cert": "binary-return-d28.json",
+}
+
+
+def unique_keys(pairs):
+    obj = {}
+    for k, v in pairs:
+        if k in obj:
+            raise ValueError(f"Duplicate JSON key {k}")
+        obj[k] = v
+    return obj
+
+
+def reject_number(token):
+    raise ValueError("Non-integer JSON number " + token)
+
+
+def load_certificate(raw):
+    obj = json.loads(raw, object_pairs_hook=unique_keys,
+                     parse_float=reject_number, parse_constant=reject_number)
+    validate_certificate(obj)
+    return obj
+
+
+def validate_certificate(cert):
+    """Check the fixed model and file paths before reading any declared inputs."""
+    fields = {"alpha", "alpha_decimal", "budget_den", "budgets_num", "binary_depth",
+              "binary_leaves", "binary_edges", "naslund_archive_sha256", "files"}
+    if type(cert) is not dict or set(cert) != fields:
+        raise ValueError("Unexpected certificate fields")
+    pair = cert["alpha"]
+    if (type(pair) is not list or len(pair) != 2 or any(type(n) is not int for n in pair)
+            or not (0 < pair[0] < pair[1] < 2 * pair[0])):
+        raise ValueError("Expected rational exponent strictly between 1/2 and 1")
+    decimal = cert["alpha_decimal"]
+    if (type(decimal) is not str or not re.fullmatch(r"0\.[0-9]+", decimal)
+            or Fraction(decimal) != rat(pair)):
+        raise ValueError("Exponent decimal differs from rational")
+    den, nums = cert["budget_den"], cert["budgets_num"]
+    if type(nums) is not dict or set(nums) != COMPONENTS:
+        raise ValueError("Expected exactly nine named budgets")
+    if (type(den) is not int or den <= 0
+            or any(type(n) is not int or not 0 < n < den for n in nums.values())):
+        raise ValueError("Expected integer budgets strictly between zero and the denominator")
+    for k, n in (("binary_depth", 28), ("binary_leaves", 392), ("binary_edges", 49061)):
+        if type(cert[k]) is not int or cert[k] != n:
+            raise ValueError("Unexpected " + k)
+    files = cert["files"]
+    if type(files) is not dict or set(files) != set(INPUTS):
+        raise ValueError("Expected four named inputs")
+    for k, name in INPUTS.items():
+        item = files[k]
+        if type(item) is not list or len(item) != 2 or item[0] != name:
+            raise ValueError("Unexpected input path for " + k)
+    for digest in [cert["naslund_archive_sha256"], *(v[1] for v in files.values())]:
+        if type(digest) is not str or not re.fullmatch("[0-9a-f]{64}", digest):
+            raise ValueError("Invalid SHA-256 encoding")
 
 
 def rat(pair):
@@ -525,19 +591,20 @@ def audit_zero_float_ast(filepath):
 
 
 def verify_all(cert, files_data, precomp=None):
+    validate_certificate(cert)
     for key, (_fname, expected_sha) in cert["files"].items():
         if hashlib.sha256(files_data[key]).hexdigest() != expected_sha:
             raise ValueError(f"SHA-256 mismatch for {key}")
 
     alpha = rat(cert["alpha"])
-    den = int(cert["budget_den"])
-    budgets = {k: Fraction(int(v), den) for k, v in cert["budgets_num"].items()}
-    if any(f <= 0 for f in budgets.values()):
-        raise ValueError("Nonpositive budget")
+    den = cert["budget_den"]
+    budgets = {k: Fraction(v, den) for k, v in cert["budgets_num"].items()}
 
     if precomp is None:
         with open_pinned_archive(files_data["source"], cert["naslund_archive_sha256"]) as arc:
             chains = find_json(arc, "capacity-bound/bound")["prime_chains"]
+            if tuple(p for p, _ in chains) != PRIMES:
+                raise ValueError("Unexpected prime chain list")
             for p, chain in chains:
                 residues = {(x * x) % p for x in range(1, p)}
                 for idx, x in enumerate(chain):
@@ -609,6 +676,7 @@ def run_negative_controls(cert, files_data, precomp):
 
     c1 = copy.deepcopy(cert)
     c1["alpha"] = [cert["alpha"][0] + 10, cert["alpha"][1]]
+    c1["alpha_decimal"] = "0." + str(c1["alpha"][0])
     controls.append(("NC1_alpha_inflated", c1))
 
     c2 = copy.deepcopy(cert)
@@ -635,15 +703,51 @@ def run_negative_controls(cert, files_data, precomp):
     c7["files"]["binary_cert"][1] = "0" * 64
     controls.append(("NC7_bad_binary_sha", c7))
 
+    extra = copy.deepcopy(cert)
+    extra["budgets_num"]["3"] -= 1000000
+    extra["budgets_num"]["unchecked"] = 1000000
+    controls.append(("NC8_unchecked_component", extra))
+    decimal = copy.deepcopy(cert)
+    decimal["alpha_decimal"] = "0.99"
+    controls.append(("NC9_wrong_decimal", decimal))
+    boolean = copy.deepcopy(cert)
+    boolean["budgets_num"]["3"] = True
+    controls.append(("NC10_boolean_weight", boolean))
+    file = copy.deepcopy(cert)
+    file["files"]["source"][0] = "unlisted.tex"
+    controls.append(("NC11_wrong_path", file))
+
+    expected = [
+        "Paley chain 3 budget failed", "Paley chain 3 budget failed",
+        "(5,43) depth-6 moment budget failed", "(19,23) moment budget failed",
+        "Binary return moment ", "SHA-256 mismatch for kikuchi_215",
+        "SHA-256 mismatch for binary_cert", "Expected exactly nine named budgets",
+        "Exponent decimal differs from rational", "Expected integer budgets",
+        "Unexpected input path for source",
+    ]
     rejected = 0
-    for name, bad in controls:
+    for (name, bad), reason in zip(controls, expected, strict=True):
         try:
             verify_all(bad, files_data, precomp=precomp)
-        except ValueError:
+        except ValueError as err:
+            if not str(err).startswith(reason):
+                raise AssertionError(f"{name} failed for the wrong reason") from err
             rejected += 1
         else:
             raise AssertionError(f"Negative control {name} was NOT rejected!")
-    return rejected, len(controls)
+    malformed = [(b'{"a":1,"a":2}', "Duplicate JSON key"),
+                 (b'{"a":1.5}', "Non-integer JSON number"),
+                 (b'{"a":NaN}', "Non-integer JSON number")]
+    for raw, reason in malformed:
+        try:
+            load_certificate(raw)
+        except ValueError as err:
+            if not str(err).startswith(reason):
+                raise AssertionError("Malformed JSON failed for the wrong reason") from err
+            rejected += 1
+        else:
+            raise AssertionError("Malformed certificate accepted")
+    return rejected, len(controls) + len(malformed)
 
 
 def main():
@@ -653,7 +757,7 @@ def main():
     with open(cert_path, "rb") as f:
         cert_raw = f.read()
     cert_sha = hashlib.sha256(cert_raw).hexdigest()
-    cert = json.loads(cert_raw.decode("ascii"))
+    cert = load_certificate(cert_raw)
 
     files_data = {}
     for key, (fname, _sha) in cert["files"].items():

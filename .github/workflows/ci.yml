@@ -24,7 +24,7 @@ jobs:
       - name: Verify SHA-256 checksums
         run: sha256sum --strict -c CHECKSUMS.sha256
 
-      - name: Run AST-zero-float exact-integer verifier (includes 24,137,569-word d=6 sweep & 7/7 controls)
+      - name: Check finite inputs, 24,137,569-word sweep and rejection diagnostics
         run: python3 -I -B verify_c4b_record.py
 
       - name: Install elan & Lean 4.36.0

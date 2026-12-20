@@ -1,0 +1,178 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.90in]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{133A57}
+\usepackage[colorlinks=true,urlcolor=ink,linkcolor=ink]{hyperref}
+\hypersetup{pdftitle={Finite checks for a candidate square-difference-free exponent},pdfauthor={Alexander Stephen Donahue}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\pagestyle{plain}
+\newcommand{\heading}[1]{\par\smallskip{\large\bfseries\color{ink}#1}\par\nobreak}
+\begin{document}
+{\color{ink}\small CERTIFICATE NOTE \hfill 20 December 2026}
+
+{\Large\bfseries Finite checks for a candidate\\[3pt] square-difference-free exponent\par}
+Alexander Stephen Donahue \quad
+\href{https://orcid.org/0009-0006-8168-9648}{ORCID 0009-0006-8168-9648}
+
+\heading{Question and scope}
+Let $D(N)$ be the largest size of a subset of $\{1,\ldots,N\}$ with no
+positive square difference. The motivating question is whether a
+construction can yield sets of size $N^{\alpha-o(1)}$ along an unbounded
+sequence, for
+\[
+ \alpha=\frac{7580764741243}{10^{13}}=0.7580764741243.
+\]
+We check finite inputs for a proposed construction. The transfer to such
+sets remains an additional mathematical obligation. The calculations
+below do not establish an asymptotic lower bound or priority.
+
+\heading{Nine rational weights}
+Write $f_i=n_i/10^{15}$. The last three rows correspond to two paired
+residue systems and a binary return dictionary. For the first six rows,
+$L$ is the length of an ordered list modulo the given prime.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Component & $n_i$ & $L$ or finite size\\
+\midrule
+$3$   & $181916932389301$ & $2$\\
+$7$   & $85767316803428$  & $3$\\
+$11$  & $107202085387966$ & $4$\\
+$31$  & $89134397750348$  & $7$\\
+$59$  & $42140255040508$  & $9$\\
+$103$ & $2363006114016$   & $11$\\
+$(5,43)$  & $26495625735499$ & $17^6$ words\\
+$(19,23)$ & $68133422842417$ & $3645^2$ entries by count\\
+Binary & $154923432065549$ & $392$ leaves\\
+\bottomrule
+\end{tabular}
+\end{center}
+Adding the numerators gives $758076474129032$. In the same units
+$\alpha$ has numerator $758076474124300$, so
+\[
+ \sum_i f_i-\alpha=\frac{4732}{10^{15}}
+ =\frac{1183}{250000000000000}>0.
+\]
+Each list has nonzero square forward differences, meaning $x_j-x_i$
+is a square modulo $p$ for $i<j$. The list need not increase numerically.
+Put $c=2\alpha-1$. For each prime row the numerical test is
+$(1-f_p)\log L>c\log p$.
+
+\heading{What Lean checks}
+The fifteen named Lean declarations cover the six lists and their
+lengths, three properties of the paired kernel, the strict budget
+inequality, three rational comparisons and $17^6=24{,}137{,}569$.
+The last identity counts words. The computation on those words and the
+logarithmic estimates are separate Python checks.
+
+\newpage
+{\color{ink}\small CERTIFICATE NOTE \hfill COMPUTATIONAL EVIDENCE}
+\heading{The $(5,43)$ sweep}
+The alphabet $K$ consists of 17 ordered pairs of residues. Compare two
+distinct words in $K^6$ separately in each coordinate. Equal projections
+pass. Otherwise the first differing digit must change by a nonzero
+square in that coordinate. An edge requires both tests to pass.
+For a word $a=(a_1,\ldots,a_6)$ the input gives positive integer weights
+\[
+ w(a)=W(a_1,a_2,a_3)\prod_{j=2}^4R(a_j,a_{j+1},a_{j+2}).
+\]
+An edge between different initial letters moves forward in the supplied
+alphabet order. The mod-$43$ residues must already differ, by the
+checked absence of an edge with equal mod-$43$ residues. If the
+mod-$5$ residues also differ, the entire predecessor block contributes
+its largest path sum. If they agree, the remaining mod-$5$ digits decide
+eligibility. Grouping path sums by those digits therefore retains all
+information needed across blocks. Inside a block, delete the common
+initial letter and repeat. At depth one, the recurrence adds the current
+weight to the largest incoming endpoint, using zero for an empty set.
+
+The checker compares the largest endpoint with a direct calculation on
+three smaller instances of depths one through three. The depth-six sweep
+returns
+\[
+ L_6=\texttt{1000000014629546798274553148179668593860329669955}.
+\]
+For $f=f_{5,43}$ it tests $\log\sum_a(w(a)/L_6)^f>c\log(215^6)$.
+The factors are normalized by $\max R$ and $L_6/(\max R)^3$ respectively
+for $R$ and $W$. The code checks that they lie in $(0,1]$ before
+contracting the four tables of rounded powers.
+
+\heading{Two other numerical tests}
+For $(19,23)$ the input contains grouped chord endpoint data. For a row
+of multiplicity $m$, integer endpoints $l<h$, span $s$ and excess $e$,
+use $e/(h-l)$ units at $h/s$ and the remaining units at $l/s$.
+Equal endpoints put all weight at one point. Concavity makes the
+chord a lower bound if the underlying values have the stated ranges and
+sums. The checker tests the resulting moment against
+$(19^3 23^2)^{2c}$. It verifies row bounds and multiplicity, leaving
+the link to a feasible schedule as an upstream dependency.
+
+For the binary component the program compares the supplied leaves
+with stops through depth 28 of the supplied automaton. It checks
+$49{,}061$ directed interval constraints and tests
+$\sum 2\cdot4^{-(k+1)\alpha}w^{f_{\rm bin}}>1$, with $k$ the depth and
+$w$ the interval length. More stops occur at depth 29.
+
+\heading{Arithmetic and reproducibility}
+The logarithm routine uses 40 terms of the inverse hyperbolic tangent
+series after scaling into $[1,2]$, with a geometric tail estimate.
+An odd Taylor truncation of degree 45 bounds the exponential at
+nonpositive arguments. Integer rounding uses scale $2^{160}$.
+See the repository \href{https://github.com/0thernes/erdos142-sarkozy-4b-record}{README}
+for input hashes, assumptions and replay instructions.
+
+\newpage
+{\color{ink}\small CERTIFICATE NOTE \hfill REPLAY AND LIMITS}
+\heading{Reproducing the checks}
+Use the exact commit containing this note. From its root, verify the
+SHA-256 manifest using the bytes of a clean checkout and run the
+following commands using Python 3.12 and the toolchain in
+\texttt{lean/lean-toolchain}.
+\begin{verbatim}
+sha256sum --strict -c CHECKSUMS.sha256
+python3 -I -B verify_c4b_record.py
+cd lean
+lake build
+python3 -I -B check_reports.py
+lake env leanchecker --fresh Sarkozy4bRecord
+\end{verbatim}
+The checker should print the exact values of $L_6$ and the surplus on
+the preceding pages. Reject the run if a negative control succeeds, a
+digest differs, a process fails or any of the fifteen declaration reports
+is absent. The reference transcript reports no axioms for those fifteen
+declarations. The Python computation and Lean file share numerical
+inputs. They offer different checks on that data.
+
+\heading{What would change the conclusion?}
+An inconsistent edge, a failed moment lower bound or a wrong budget
+entry would invalidate the affected finite calculation. Agreement at
+smaller depths checks examples and does not establish an independent
+depth-six implementation. The verifier reads a grouped chord file. It
+does not derive the rows by enumerating the underlying schedule. The
+binary comparison through depth 28 does not exhaust an infinite tree.
+
+A proof of the motivating lower bound would also need a justified map
+from these particular data to feasible component constructions, a
+verification of all relevant combination hypotheses, and a proof of
+the asymptotic passage to sets without square differences. The
+numerical comparisons are against fixed rational numbers only.
+
+\heading{Sources and assistance}
+The capacity framework, archived chains and automaton come from
+Eric Naslund, \emph{Square-difference-free sets of exponent 0.7580758},
+in the separately attributed Apache-2.0 file
+\texttt{naslund-5a83f417.tex}. Its embedded archive and the supplied
+data files have the digests recorded in \texttt{c4b\_cert.json}.
+The grouped chord input is credited to Lejun Chen's
+\href{https://github.com/Udkam/ruzsa-square-difference-research/tree/0f1d727226faf2e2922d5e8f5a22d21046144410}{schedule}.
+The exact arithmetic approach follows the repository's attribution to
+Nakul Tiruviluamala's
+\href{https://github.com/theslyprofessor/sarkozy-c4b/tree/08fa054}{verifier}.
+
+The project records assistance from Google DeepMind Antigravity in
+exploration, coding and Lean formalization. OpenAI Codex assisted with
+this note, verification controls and replay. This is a research note
+without a claim of peer review.
+\end{document}
