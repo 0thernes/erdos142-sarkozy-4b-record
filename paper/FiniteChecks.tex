@@ -4,15 +4,15 @@
 \usepackage{xcolor}
 \definecolor{ink}{HTML}{133A57}
 \usepackage[colorlinks=true,urlcolor=ink,linkcolor=ink]{hyperref}
-\hypersetup{pdftitle={Finite checks for a candidate square-difference-free exponent},pdfauthor={Alexander Stephen Donahue}}
+\hypersetup{pdftitle={Finite checks for a candidate square-difference-free exponent (v2.0.0)},pdfauthor={Alexander Stephen Donahue}}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{4pt}
 \pagestyle{plain}
 \newcommand{\heading}[1]{\par\smallskip{\large\bfseries\color{ink}#1}\par\nobreak}
 \begin{document}
-{\color{ink}\small CERTIFICATE NOTE \hfill 20 December 2026}
+{\color{ink}\small CERTIFICATE NOTE \hfill 22 December 2026}
 
-{\Large\bfseries Finite checks for a candidate\\[3pt] square-difference-free exponent\par}
+{\Large\bfseries Finite checks for a candidate\\[3pt] square-difference-free exponent (v2.0.0)\par}
 Alexander Stephen Donahue \quad
 \href{https://orcid.org/0009-0006-8168-9648}{ORCID 0009-0006-8168-9648}
 
@@ -22,11 +22,17 @@ positive square difference. The motivating question is whether a
 construction can yield sets of size $N^{\alpha-o(1)}$ along an unbounded
 sequence, for
 \[
- \alpha=\frac{7580764741243}{10^{13}}=0.7580764741243.
+ \alpha=\frac{7580765968129}{10^{13}}=0.7580765968129.
 \]
-We check finite inputs for a proposed construction. The transfer to such
-sets remains an additional mathematical obligation. The calculations
-below do not establish an asymptotic lower bound or priority.
+This revision (v2.0.0) upgrades the v1.0.0 candidate ($0.7580764741243$) by
+combining our depth-6 $(5,43)$ Kikuchi--Markov sweep ($17^6 = 24{,}137{,}569$
+words) and depth-28 binary first-return dictionary ($392$ leaves, $49{,}061$
+directed constraints) with the globally optimized doubled $(19,23)$ grouped
+chord table (\texttt{chords\_437\_v2.txt.gz}, attributed below). We check
+finite inputs for the proposed construction. The transfer to asymptotic
+square-difference-free sets remains an additional mathematical obligation.
+The calculations below do not establish an asymptotic lower bound, peer
+review, or mathematical priority.
 
 \heading{Nine rational weights}
 Write $f_i=n_i/10^{15}$. The last three rows correspond to two paired
@@ -37,33 +43,33 @@ $L$ is the length of an ordered list modulo the given prime.
 \toprule
 Component & $n_i$ & $L$ or finite size\\
 \midrule
-$3$   & $181916932389301$ & $2$\\
-$7$   & $85767316803428$  & $3$\\
-$11$  & $107202085387966$ & $4$\\
-$31$  & $89134397750348$  & $7$\\
-$59$  & $42140255040508$  & $9$\\
-$103$ & $2363006114016$   & $11$\\
-$(5,43)$  & $26495625735499$ & $17^6$ words\\
-$(19,23)$ & $68133422842417$ & $3645^2$ entries by count\\
-Binary & $154923432065549$ & $392$ leaves\\
+$3$   & $181916543475638$ & $2$\\
+$7$   & $85766882180594$  & $3$\\
+$11$  & $107201660955142$ & $4$\\
+$31$  & $89133964728213$  & $7$\\
+$59$  & $42139799677531$  & $9$\\
+$103$ & $2362531841082$   & $11$\\
+$(5,43)$  & $26495054336247$ & $17^6$ words\\
+$(19,23)$ & $68136987300722$ & $3645^2$ entries by count\\
+Binary & $154923172321260$ & $392$ leaves\\
 \bottomrule
 \end{tabular}
 \end{center}
-Adding the numerators gives $758076474129032$. In the same units
-$\alpha$ has numerator $758076474124300$, so
+Adding the numerators gives $758076596816429$. In the same units
+$\alpha$ has numerator $758076596812900$, so
 \[
- \sum_i f_i-\alpha=\frac{4732}{10^{15}}
- =\frac{1183}{250000000000000}>0.
+ \sum_i f_i-\alpha=\frac{3529}{10^{15}}>0.
 \]
-Each list has nonzero square forward differences, meaning $x_j-x_i$
+Each prime list has nonzero square forward differences, meaning $x_j-x_i$
 is a square modulo $p$ for $i<j$. The list need not increase numerically.
 Put $c=2\alpha-1$. For each prime row the numerical test is
 $(1-f_p)\log L>c\log p$.
 
 \heading{What Lean checks}
-The fifteen named Lean declarations cover the six lists and their
-lengths, three properties of the paired kernel, the strict budget
-inequality, three rational comparisons and $17^6=24{,}137{,}569$.
+The seventeen named Lean declarations cover the six lists and their
+lengths, three properties of the paired kernel $K_{17}$, the strict budget
+inequality, five rational comparisons (including fixed comparisons against
+$0.758076588229$ and $0.7580764741243$), and $17^6=24{,}137{,}569$.
 The last identity counts words. The computation on those words and the
 logarithmic estimates are separate Python checks.
 
@@ -100,8 +106,9 @@ for $R$ and $W$. The code checks that they lie in $(0,1]$ before
 contracting the four tables of rounded powers.
 
 \heading{Two other numerical tests}
-For $(19,23)$ the input contains grouped chord endpoint data. For a row
-of multiplicity $m$, integer endpoints $l<h$, span $s$ and excess $e$,
+For $(19,23)$ the input \texttt{chords\_437\_v2.txt.gz} contains grouped
+chord endpoint data for the doubled $(19,23)$ DAG ($3645^2$ vertices). For
+a row of multiplicity $m$, integer endpoints $l<h$, span $s$ and excess $e$,
 use $e/(h-l)$ units at $h/s$ and the remaining units at $l/s$.
 Equal endpoints put all weight at one point. Concavity makes the
 chord a lower bound if the underlying values have the stated ranges and
@@ -140,8 +147,8 @@ lake env leanchecker --fresh Sarkozy4bRecord
 \end{verbatim}
 The checker should print the exact values of $L_6$ and the surplus on
 the preceding pages. Reject the run if a negative control succeeds, a
-digest differs, a process fails or any of the fifteen declaration reports
-is absent. The reference transcript reports no axioms for those fifteen
+digest differs, a process fails or any of the seventeen declaration reports
+is absent. The reference transcript reports no axioms for those seventeen
 declarations. The Python computation and Lean file share numerical
 inputs. They offer different checks on that data.
 
@@ -165,14 +172,16 @@ Eric Naslund, \emph{Square-difference-free sets of exponent 0.7580758},
 in the separately attributed Apache-2.0 file
 \texttt{naslund-5a83f417.tex}. Its embedded archive and the supplied
 data files have the digests recorded in \texttt{c4b\_cert.json}.
-The grouped chord input is credited to Lejun Chen's
+The doubled $(19,23)$ construction follows Lejun Chen's
 \href{https://github.com/Udkam/ruzsa-square-difference-research/tree/0f1d727226faf2e2922d5e8f5a22d21046144410}{schedule}.
-The exact arithmetic approach follows the repository's attribution to
-Nakul Tiruviluamala's
-\href{https://github.com/theslyprofessor/sarkozy-c4b/tree/08fa054}{verifier}.
+The globally optimized doubled $(19,23)$ grouped chord table
+\texttt{chords\_437\_v2.txt.gz} and exact $2^{160}$-scale arithmetic design
+are attributed to Nakul Tiruviluamala's
+\href{https://github.com/theslyprofessor/sarkozy-c4b}{sarkozy-c4b}
+verification package (\texttt{[Tir2026-4b-v2]}).
 
 The project records assistance from Google DeepMind Antigravity in
 exploration, coding and Lean formalization. OpenAI Codex assisted with
-this note, verification controls and replay. This is a research note
+the v1.0.0 note, verification controls and replay. This is a research note
 without a claim of peer review.
 \end{document}

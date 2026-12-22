@@ -50,7 +50,7 @@ COMPONENTS = {str(p) for p in PRIMES} | {"5,43", "19,23", "binary"}
 INPUTS = {
     "source": "naslund-5a83f417.tex",
     "kikuchi_215": "q215_kikuchi_d6.json",
-    "chords_437_gz": "nested_goal_interleaved_chords.txt.gz",
+    "chords_437_gz": "chords_437_v2.txt.gz",
     "binary_cert": "binary-return-d28.json",
 }
 

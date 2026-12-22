@@ -7,7 +7,7 @@ import tempfile
 ROOT = Path(__file__).resolve().parent
 DRIVER = ROOT / "VerifyAxioms.lean"
 EXPECTED = ROOT / "AXIOMS_OUTPUT.txt"
-COUNT = 15
+COUNT = 17
 
 
 def lines(text):

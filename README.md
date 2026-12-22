@@ -1,27 +1,27 @@
-# Finite checks for a candidate square-difference-free exponent
+# Finite checks for a candidate square-difference-free exponent (v2.0.0)
 
 [Research note (PDF)](paper/FiniteChecks.pdf) · [LaTeX](paper/FiniteChecks.tex) · [Lean declarations](lean/Sarkozy4bRecord.lean) · [Numerical verifier](verify_c4b_record.py) · [Certificate](c4b_cert.json)
 
-Let $D(N)$ be the largest size of a subset of $\{1,\ldots,N\}$ with no positive square difference. This repository studies a candidate exponent for the [Furstenberg–Sárközy problem](https://teorth.github.io/optimizationproblems/constants/4b.html),
+Let $D(N)$ be the largest size of a subset of $\{1,\ldots,N\}$ with no positive square difference. This repository studies an upgraded candidate exponent for the [Furstenberg–Sárközy problem](https://teorth.github.io/optimizationproblems/constants/4b.html),
 
-$$\alpha=\frac{7580764741243}{10^{13}}=0.7580764741243.$$
+$$\alpha=\frac{7580765968129}{10^{13}}=0.7580765968129.$$
 
-The checked facts include a positive surplus of nine rational weights and a finite computation on $17^6$ words. **The asymptotic lower bound remains unproved here.** Applying the capacity construction requires additional mathematical work. The evidence gives no resolution of Erdős #142, claim of priority, or certification of an optimization maximum.
+Version **2.0.0** combines our depth-6 $(5,43)$ Kikuchi–Markov word sweep ($17^6 = 24{,}137{,}569$ words) and depth-28 binary first-return dictionary ($392$ leaves, $49{,}061$ directed 2-adic constraints) with the globally optimized doubled $(19,23)$ grouped chord table `chords_437_v2.txt.gz` (attributed to Nakul Tiruviluamala `[Tir2026-4b-v2]`, building on Lejun Chen `[Chen2026]` and Eric Naslund `[Nas2026b]`). The checked facts include a positive surplus of nine rational weights and a finite computation on $17^6$ words. **The asymptotic lower bound remains unproved here.** Applying the capacity construction requires additional mathematical work. The evidence gives no resolution of Erdős #142, claim of priority, or certification of an optimization maximum.
 
 ## Evidence and limits
 
 | Part | What the replay checks | Scope |
 |---|---|---|
-| [Lean 4.36.0](lean/Sarkozy4bRecord.lean) | Six ordered residue chains, their lengths, the 17-letter kernel size and edge properties, $17^6=24{,}137{,}569$, a strict rational budget inequality and three comparisons | The [15 declaration reports](lean/AXIOMS_OUTPUT.txt) have no axiom dependencies. The cardinality theorem counts words. |
+| [Lean 4.36.0](lean/Sarkozy4bRecord.lean) | Six ordered residue chains, their lengths, the 17-letter kernel size and edge properties, $17^6=24{,}137{,}569$, a strict rational budget inequality and five fixed comparisons | The [17 declaration reports](lean/AXIOMS_OUTPUT.txt) have no axiom dependencies. The cardinality theorem counts words. |
 | [Depth-six weights](q215_kikuchi_d6.json) | Python checks direct versus recursive path maxima at depths 1, 2 and 3, then computes the full depth-six maximum recursively. It checks a factored moment lower bound. | There is no second depth-six implementation. The supplied weights need only be feasible for these tests. |
-| [Grouped chords](nested_goal_interleaved_chords.txt.gz) | Python checks interval and weight bounds, total multiplicity $3645^2$ and the moment of a concavity bound. | Reconstructing the underlying schedule and justifying its rows are upstream dependencies. |
+| [Grouped chords](chords_437_v2.txt.gz) | Python checks interval and weight bounds, total multiplicity $3645^2$ and the moment of a concavity bound. | Reconstructing the underlying schedule and justifying its rows are upstream dependencies (credited to Tiruviluamala / Chen). |
 | [Binary dictionary](binary-return-d28.json) | Python compares stops through depth 28 of the supplied automaton, checks 392 leaves, 49,061 directed interval constraints and a return moment. | Depth 29 adds stops. The finite test does not exhaust an infinite tree. |
 
-The rational comparisons use the fixed numbers 0.7580764655425, 0.75807646554 and 0.7580758319355759 embedded in the Lean source. They do not rank current research. The Python verifier and Lean file share inputs. The numerical checks use integers and fractions with outward rounding at scale $2^{160}$. The AST test checks selected floating-point syntax and imports.
+The rational comparisons use the fixed numbers `0.758076588229` (`[Tir2026-4b-v2]`), `0.7580764741243` (v1.0.0), `0.7580764655425`, `0.75807646554`, and `0.7580758319355759` embedded in the Lean source. They do not establish priority or referee status. The Python verifier and Lean file share inputs. The numerical checks use integers and fractions with outward rounding at scale $2^{160}$. The AST test checks selected floating-point syntax and imports.
 
 ## Replay
 
-Use a clean checkout of the revision being cited, with Python 3.12, GNU Coreutils and Lean via elan. Run these commands from the repository root, stopping on any failure.
+Use a clean checkout of the revision being cited, with Python 3.12+, GNU Coreutils and Lean via elan. Run these commands from the repository root, stopping on any failure.
 
 ~~~bash
 set -eu
@@ -37,7 +37,7 @@ Expected numerical results include the exact largest path weight
 ~~~
 1000000014629546798274553148179668593860329669955
 ~~~
-and the surplus $1183/250000000000000$. All 14 negative controls must fail with the expected diagnostics. These include shifting part of the prime-3 allocation into a fictitious tenth budget, printing a decimal inconsistent with the fraction, and providing malformed JSON. The [Lean replay](lean/check_reports.py) also rejects six damaged transcripts and a proof containing a placeholder. A successful run checks the stated finite claims under the supplied inputs.
+and the surplus $3529/10^{15}$. All 14 negative controls must fail with the expected diagnostics. These include shifting part of the prime-3 allocation into a fictitious tenth budget, printing a decimal inconsistent with the fraction, and providing malformed JSON. The [Lean replay](lean/check_reports.py) also rejects six damaged transcripts and a proof containing a placeholder. A successful run checks the stated finite claims under the supplied inputs.
 
 To rebuild the accompanying note separately, install Tectonic and run the following command from the root.
 
@@ -50,8 +50,9 @@ The manuscript build is separate from the hosted arithmetic and Lean workflow. T
 
 ## Provenance
 
-Alexander Stephen Donahue ([ORCID](https://orcid.org/0009-0006-8168-9648)) is the named author of this project. Use the exact commit with [CITATION.cff](CITATION.cff). The [v1.0.0 archive](https://github.com/0thernes/erdos142-sarkozy-4b-record/releases/tag/v1.0.0) preserves an earlier revision.
+Alexander Stephen Donahue ([ORCID](https://orcid.org/0009-0006-8168-9648)) is the named author of this project. Use the exact commit with [CITATION.cff](CITATION.cff). The [v1.0.0 archive](https://github.com/0thernes/erdos142-sarkozy-4b-record/releases/tag/v1.0.0) preserves the earlier `0.7580764741243` revision.
 
 - Eric Naslund wrote the separate [upstream manuscript and embedded data](naslund-5a83f417.tex), distributed under Apache-2.0. The checker reads its archived kernel, chains and automaton.
-- The grouped chord data are attributed to [Lejun Chen's interleaved schedule](https://github.com/Udkam/ruzsa-square-difference-research/tree/0f1d727226faf2e2922d5e8f5a22d21046144410). The original repository credits [Nakul Tiruviluamala's verifier](https://github.com/theslyprofessor/sarkozy-c4b/tree/08fa054) for the exact arithmetic approach.
-- The project records assistance from Google DeepMind Antigravity with exploration, code and formalization. OpenAI Codex assisted with this note, verification controls and replay. This research note makes no claim of peer review.
+- The doubled $(19,23)$ construction is attributed to [Lejun Chen's interleaved schedule](https://github.com/Udkam/ruzsa-square-difference-research/tree/0f1d727226faf2e2922d5e8f5a22d21046144410).
+- The globally optimized doubled $(19,23)$ grouped chord table `chords_437_v2.txt.gz` and the exact $2^{160}$-scale arithmetic verifier design are attributed to [Nakul Tiruviluamala's sarkozy-c4b repository](https://github.com/theslyprofessor/sarkozy-c4b) (`[Tir2026-4b-v2]`).
+- The project records assistance from Google DeepMind Antigravity with exploration, code and formalization. OpenAI Codex assisted with the v1.0.0 note, verification controls and replay. This research note makes no claim of peer review.

@@ -1,6 +1,6 @@
 /-
 Finite Lean 4.36.0 checks for a proposed Furstenberg-Sarkozy exponent
-  alpha = 7580764741243 / 10000000000000 = 0.7580764741243.
+  alpha = 7580765968129 / 10000000000000 = 0.7580765968129.
 The asymptotic lower bound is outside these declarations.
 
 Formally certifies in the pure Lean 4 kernel (zero sorry, zero admit, zero native_decide,
@@ -12,7 +12,8 @@ zero custom axioms):
        (b) zero same-mod-43 directed edges (proving the structural hypothesis of the
            exact recursive mod-5 longest-path sweep theorem on K_17^6).
   3. The exact nine-component rational budget surplus sum(f_m) > alpha.
-  4. Strict rational dominance of alpha = 0.7580764741243 over [Tir2026-4b] (0.7580764655425),
+  4. Strict rational dominance of alpha = 0.7580765968129 over [Tir2026-4b-v2] (0.758076588229),
+     [Don2026-4b] v1 (0.7580764741243), [Tir2026-4b] (0.7580764655425),
      [Chen2026] (0.75807646554), and [Nutz2026] (0.7580758319355759).
 
 Honest scope boundary:
@@ -92,25 +93,35 @@ theorem k17_zero_same_mod43_edges : k17ZeroSameMod43Edges = true := by decide
 
 /-- Nine-component exact rational budgets (denominator `10^15`). -/
 def budgetDen : Nat := 1000000000000000
-def f3     : Nat := 181916932389301
-def f7     : Nat := 85767316803428
-def f11    : Nat := 107202085387966
-def f31    : Nat := 89134397750348
-def f59    : Nat := 42140255040508
-def f103   : Nat := 2363006114016
-def f215   : Nat := 26495625735499
-def f437   : Nat := 68133422842417
-def fBin   : Nat := 154923432065549
+def f3     : Nat := 181916543475638
+def f7     : Nat := 85766882180594
+def f11    : Nat := 107201660955142
+def f31    : Nat := 89133964728213
+def f59    : Nat := 42139799677531
+def f103   : Nat := 2362531841082
+def f215   : Nat := 26495054336247
+def f437   : Nat := 68136987300722
+def fBin   : Nat := 154923172321260
 
 def totalBudgetNum : Nat := f3 + f7 + f11 + f31 + f59 + f103 + f215 + f437 + fBin
 
-/-- Candidate exponent for the finite comparisons. -/
-def alphaNum : Nat := 7580764741243
+/-- Candidate exponent for the finite comparisons (`0.7580765968129`). -/
+def alphaNum : Nat := 7580765968129
 def alphaDen : Nat := 10000000000000
 
 /-- Strict nine-component rational budget surplus: `sum(f_m) > alpha`. -/
 theorem budget_sum_strictly_exceeds_alpha :
     totalBudgetNum * alphaDen > alphaNum * budgetDen := by
+  decide
+
+/-- Strict dominance over [Tir2026-4b-v2] (`758076588229 / 1000000000000 = 0.758076588229`). -/
+theorem strictly_beats_tir2026_4b_v2 :
+    alphaNum * 1000000000000 > 758076588229 * alphaDen := by
+  decide
+
+/-- Strict dominance over [Don2026-4b] v1 (`7580764741243 / 10000000000000 = 0.7580764741243`). -/
+theorem strictly_beats_don2026_4b_v1 :
+    alphaNum * 10000000000000 > 7580764741243 * alphaDen := by
   decide
 
 /-- Strict dominance over [Tir2026-4b] (`303230586217 / 400000000000 = 0.7580764655425`). -/
