@@ -1,0 +1,305 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\N}{\mathbb N}
+\title{Independent reconstruction and exact certification of a\
+square-difference-free lower bound}
+\author{Alexander Stephen Donahue\\
+\small Independent researcher; \href{https://orcid.org/0009-0006-8168-9648}{ORCID 0009-0006-8168-9648}}
+\date{24 December 2026 --- unrefereed computational proof candidate}
+\begin{document}
+\maketitle
+\begin{abstract}
+We independently reconstruct and verify the composite interval schedules
+needed for a previously proposed lower-bound exponent for square-difference-free
+integer sets. In particular, the doubled $(19,23)$ schedule is regenerated and
+its 13,286,025 integer intervals are checked directly using a separate verifier.
+Combined with the depth-six $(5,43)$ and binary first-return certificates,
+the exact moment tests establish an all-scale bound via Naslund's interval-moment
+criterion. A small rational budget reallocation yields exponent
+$0.758076596813$. We give the complete mathematical transfer argument and
+identify the limits of the accompanying Lean arithmetic proofs. No claim of
+peer review or optimization maximality is made.
+\end{abstract}
+
+\begin{theorem}
+Let $D(N)$ be the largest cardinality of a subset of $\{1,\dots,N\}$
+having no positive square difference. The computational certificate described
+below gives a finite constant $Q>0$ such that for every $N\ge1$,
+\[
+ D(N)\ge Q^{-1} N^{\alpha},\qquad
+ \alpha=\frac{758076596813}{10^{12}}.
+\]
+\end{theorem}
+The proof rests on exact finite integer checks and an explicit mathematical
+transfer. It is not a full Lean proof of the theorem. The earlier target
+$7580765968129/10^{13}$ is independently recovered with larger budget
+surplus. Both use the same feasible geometry.
+
+\section{Finite ordered interval alphabets}
+A finite set $C$ of residues modulo a square base $b$ is an ordered interval
+alphabet if every residue $x$ carries $I_x=[a_x,a_x+w_x]\subseteq[0,1]$
+with positive width, and $x\ne y$, $y-x\equiv t^2\pmod b$ implies
+$a_x+w_x\le a_y$. Define its moment $Z_f(C)=\sum_x w_x^f$.
+
+\subsection{Odd-prime lifts}
+For prime $p$ and low word $(a_j)_{j<e}$, take every free word $(u_j)_{j<e}$
+and form $x_p=\sum_{j<e}(a_jp^{2j}+u_jp^{2j+1})\pmod{p^{2e}}$.
+A directed square difference of distinct residues modulo $p^{2e}$
+has even valuation $2v_p(t)<2e$, and the first nonzero digit after
+division is a nonzero square modulo $p$. This follows by reducing
+$t^2+sp^{2e}$ modulo $p^{2v_p(t)+1}$. Thus the first differing
+digit is a low digit, and changes in the directed QR sense. The same
+argument applies separately to either directed difference. Equal
+coordinates impose no condition.
+
+For a set of distinct primes, the CRT lifts these coordinate residues
+bijectively to base $F^2$, $F=\prod_p p^{e_p}$. Any nonzero square
+congruence there reduces to square congruences in every coordinate,
+nonzero in at least one. If all low words agreed, every differing
+coordinate would have first difference at an odd/free position,
+impossible. Therefore an ordered low-code interval assignment gives an
+ordered interval alphabet; its moment is $F\sum w^f$ times no additional
+factor. In particular the test is
+\[
+ \sum_{\text{low words}}w^f\ge F^{2\alpha-1}.
+\]
+For the six Paley chains at $p=3,7,11,31,59,103$ with lengths
+$t=2,3,4,7,9,11$, the forward QR edges and reverse nonedges are
+checked on the explicit witnesses. Equal interval widths $1/t$
+give moment $p t^{1-f}$ in base $p^2$.
+
+\subsection{The $(5,43)$ composite code}
+The ordered 17-symbol kernel has no backward edge and no edge with equal
+43 digit. Take all length-six kernel words. Their positive integer
+weights are $W(a_0,a_1,a_2)\prod_{j=1}^3R(a_j,a_{j+1},a_{j+2})$.
+For unequal initial symbols, if both prime digits differ admissibly,
+all suffixes qualify. If only the 5 digit agrees, the 5-suffix relation
+must be tested. A same-43 edge is excluded. Identical initial symbols
+reduce recursively to suffixes. This proves lexicographic acyclicity.
+
+The independent prefix maximum transform for the 5-coordinate splits
+projections into five groups: each target receives its recursively
+transformed same group and the maxima of the two QR-neighbor groups.
+First differing digit uniqueness proves exactness. The dynamic program
+carries exact maxima of previously processed predecessor blocks and
+returns maxima by projected suffix; induction on the remaining depth
+establishes that every admissible predecessor is represented. Forward
+and backward calculations both visit all $17^6=24,137,569$ words and
+agree at
+\[
+ L_6=1000000014629546798274553148179668593860329669955.
+\]
+There are 10,438 direct endpoint comparisons at small depths, and
+3,120 transform comparisons. For largest path endpoint $E_x$ and
+weight $W_x$, the interval $[(E_x-W_x)/L_6,E_x/L_6]$ is ordered:
+an edge implies $E_y\ge E_x+W_y$. All widths are positive and strictly
+below 1. Exact moment evaluation contracts the four factors using
+$M=\max R$, namely $WM^3/L_6$ and three factors $R/M$.
+
+\subsection{The doubled $(19,23)$ composite code}
+The attributed base schedule contains 3645 distinct points. Independent
+checking of all 6,641,190 unordered pairs in both directions gives
+2,702,644 edges and no backwards edge. The doubled low words concatenate
+two base points, at depths six and four. Floating search generates
+candidate widths only; the exact final exported starts and widths are
+separately tested.
+
+For edges within one first-point block, a descending predecessor
+closure retains 5985 base cover constraints. Every skipped predecessor
+already has a path to the target through retained ones. Checking those
+covers in each block suffices by transitivity. Across two first-point
+blocks differing admissibly at both primes, all suffixes qualify.
+When one prime projection agrees, the other is already decided; test
+the equal-prime suffix projection relation exactly, grouping max
+source ends and min target starts. These cases exhaust the graph.
+The independent check reports:
+\begin{center}
+\begin{tabular}{lr}\toprule
+Exact intervals & 13,286,025\\
+Within-block cover checks & 21,815,325\\
+Both-strict block checks & 2,612,991\\
+First-projection checks & 236,353,350\\
+Second-projection checks & 36,056,592\\
+\bottomrule\end{tabular}
+\end{center}
+All widths positive and all intervals inside the integer span
+999999999998468110. The regenerated integer histogram (44,941 bins)
+matches the independent histogram byte-for-byte; it differs slightly
+from the historical histogram due to floating guidance variation.
+For a bin $(l,u,m,e)$ of multiplicity $m$ and excess $e$,
+$0\le e\le m(u-l)$; its widths lie between $l$ and $u$ and sum to
+$ml+e$. Concavity for $0\le f\le1$ gives the chord lower moment,
+using mass $e/(u-l)$ at $u$ and the remainder at $l$, normalized by
+span. Equal endpoints use a single point. This is a genuinely verified
+new feasible schedule, not a claim of bitwise reproduction of the
+historical schedule.
+
+\subsection{The finite binary dictionary}
+Each of 392 leaves $(k,r,a,w)$ produces two length-$(k+1)$ base-4
+letters $r$ and $r+2\cdot4^k$, with interval $[a,a+w]$.
+Their difference has odd 2-adic valuation for either sign.
+Distinct leaves differ modulo $4^{\min(k,l)}$, so the code is
+prefix-free when read from low digits upward. Let $m=\min(k,l)$.
+A directed modular square forces an even difference valuation at most
+$2m-2$ and odd part 1 modulo 8, both determined by reduction modulo
+$2\cdot4^m$. Both ordered directions are checked: 153,272 distinct
+ordered pairs and 49,061 directed precedence constraints.
+
+In concatenations of equal total length $h$, cancel a common initial
+base-4 prefix of length $p$. A square congruence forces divisibility of
+the square root by $2^p$, so division leaves a square congruence
+modulo $4^{h-p}$. The first distinct letters satisfy the preceding
+directed test modulo the shorter full block. Compose affine interval
+maps with the low digit outermost: the common prefix is increasing
+and suffix intervals stay inside the first-different letter interval.
+Thus the words are distinct residues with ordered product-width intervals.
+
+At scale $S=2^{128}$, give every leaf-lift an integer lower bound
+for $S4^{-\alpha(k+1)}w^f$. The total at the refined exponent is
+\[
+ T=340282366920941762340495554145225271690>S.
+\]
+The normalized lower mass over all concatenations of $n$ letters is
+$(T/S)^n$. Partition by total length $h\le29n$, at most $29n+1$
+buckets. For $n=10^{16}$, an exact integer check of the degree-30
+binomial term gives
+\[
+ (n-29)^{30}(T-S)^{30}>(29n+1)30!S^{30}.
+\]
+Therefore some finite length $h$ has normalized moment above one,
+yielding an ordered alphabet in base $4^h$ with moment $>4^{\alpha h}$.
+This argument does not require exhausting the infinite return tree.
+
+\section{Exact budget certificate}
+At $\alpha=758076596813/10^{12}$ the contribution numerators
+over $10^{15}$, in component order, are:
+\begin{center}
+\begin{tabular}{lr}\toprule
+Component & numerator\\\midrule
+3&181916543475319\\
+7&85766882180237\\
+11&107201660954794\\
+31&89133964727858\\
+59&42139799677157\\
+103&2362531840693\\
+(5,43)&26495054335779\\
+(19,23)&68136987300210\\
+Binary&154923172321046\\\bottomrule
+\end{tabular}
+\end{center}
+Their sum is $758076596813093/10^{15}$, a strict surplus
+$93/10^{15}$ above $\alpha$. Every component passes its moment
+test by exact outward arithmetic at scale $2^{128}$. Logarithms
+use power-of-two range reduction and a 48-term atanh series on
+$[0,1/3]$ with explicit geometric tail. Negative exponentials are
+bounded below by reciprocal of an upper Taylor sum at a halved
+argument, with outward squaring. The integer margin records and
+independent checker are supplied separately. The older target
+$0.7580765968129$ passes with larger surplus $3529/10^{15}$.
+
+The bases are six distinct $p^2$, $215^{12}$,
+$(19^6 23^4)^2$ and $4^h$. Prime supports are pairwise disjoint.
+All widths are finite, positive and below one.
+
+\section{All-scale transfer (Naslund's criterion, restated)}
+Let finite ordered alphabets $C_i$ in pairwise coprime square bases $b_i$
+satisfy $Z_{f_i}(C_i)\ge b_i^\alpha$ and
+$\Phi=\sum_i f_i>\alpha$, with $f_i\ge0$. Choose common bounds
+$0<\sigma\le w\le\rho<1$ for all their finite widths.
+We restate the proof to make the all-$N$ construction explicit.
+
+\paragraph{Word intervals and stopping.}
+In a square base $b=m^2$, a directed square congruence between
+distinct words with common low prefix length $j$ forces
+$b^j\mid t^2$, hence $m^j\mid t$ by prime valuations, even
+for composite $m$. Division gives a nonzero square edge
+at the first differing base-$b$ digit. Composition of increasing
+interval maps gives ordered word intervals of multiplicative widths.
+Fix $K\ge1$ and $\delta=\rho^K$. Grow words until width is
+at most $\delta$; all stop by length $K$ and terminal widths
+are in $(\sigma\delta,\delta]$.
+If $A_j$ is active width-$f$ mass at length $j$ and $T_{j+1}$ the
+new terminal mass, then $A_0=1,A_K=0$ and
+$A_{j+1}+T_{j+1}=ZA_j$ with $Z\ge q=b^\alpha$.
+If every $T_k<q^k/(K+1)$, induction gives
+$A_j\ge q^j(K+1-j)/(K+1)$, a contradiction at $K$.
+Consequently one length $k_i$ has a terminal set $D_i$ satisfying
+\[
+ b_i^{\alpha k_i}\le (K+1)|D_i|\delta^{f_i}.
+\]
+This is a cardinality inequality because each terminal weight
+$w^{f_i}\le\delta^{f_i}$.
+
+\paragraph{Ranks and CRT.}
+Put $\gamma=\sigma\delta$ and $H=\lceil1/\gamma\rceil$.
+Rank $r=\lfloor a/\gamma\rfloor$ lies in $[0,H)$ and strictly
+increases on square edges, since $a_y\ge a_x+w_x\ge a_x+\gamma$.
+CRT glue the selected alphabets modulo $b_i^{k_i}$, with rank sum.
+A nonzero directed square reduces to either an equal-coordinate
+step or a strictly rank-increasing edge, with at least one
+differing coordinate. Hence the rank sum increases.
+The glued alphabet has size $Q=\prod_i|D_i|$ and square base
+$M=\prod_i b_i^{k_i}$, height $h=1+9(H-1)$.
+With $\kappa=10(1+1/\sigma)$, $h\le\kappa/\delta$, and
+multiplying the stopping estimates yields
+\[
+ (Mh)^\alpha\le
+ Q\kappa^\alpha(K+1)^9\rho^{K(\Phi-\alpha)}.
+\]
+Fix $K$ large enough that the factor after $Q$ is at most 1;
+it tends to zero because $\Phi>\alpha$ and $0<\rho<1$.
+This produces one finite block with $(Mh)^\alpha\le Q$.
+
+\paragraph{Amplification and interpolation.}
+The $t$-word alphabet in square base $M$ has $Q^t$ points and
+lexicographic rank of height $h^t$, increasing on directed square
+edges by the first-difference argument. For ranked base $B$ and
+height $H$, map residue $x$ to $x+B(H-1-r(x))$.
+Distinct residues remain distinct. If lifted $y$ minus lifted
+$x$ were a positive square, modulo $B$ it would be a nonzero
+square edge, giving $r(y)>r(x)$; the lifted difference is at
+most $B-1-B<0$, contradiction. Interchange $x,y$ for the reverse
+sign. Thus we obtain $Q^t$ square-difference-free integers in
+$[0,(Mh)^t)$, translated by 1 when needed.
+
+Let $L=Mh>1$ and choose maximal $t\ge0$ with $L^t\le N$,
+using a singleton if $t=0$. Then $N<L^{t+1}$, giving
+$N^\alpha<L^{\alpha(t+1)}\le Q^{t+1}$ and the asserted
+$D(N)\ge Q^t\ge N^\alpha/Q$. All constants are fixed
+before varying $N$. This completes the computational argument.
+
+\section{Formalization and scope}
+Lean~4.36.0 verifies the integer stopping-mass selection lemma,
+weighted fixed-length crossing and the actual binary mass tables,
+plus exact integer budget and comparator checks. The formal
+declarations have only standard axiom dependencies, with several
+axiom-free arithmetic statements. The interval enclosures,
+finite schedule geometry, p-adic/CRT argument and complete
+real-valued transfer above have not all been assembled into one
+Lean theorem. The result is a computational proof with a written
+mathematical derivation, not a claim of unstarred acceptance.
+
+\paragraph{Credit and reproducibility.}
+We use Naslund's criterion \cite{nas}, Chen's composite/return approach
+\cite{chen}, Tiruviluamala's $(19,23)$ base schedule and generator \cite{tir},
+and the author's earlier finite data \cite{don}. OpenAI Dot assisted
+with independent replay, mathematics and formalization. The exact
+new intervals are checked by a separate implementation. Details,
+hashes and falsification controls are in the accompanying \texttt{verification/allN} packet. The reference generator and base data must be retrieved from the pinned third-party source; no third-party generator is redistributed here.
+
+\begin{thebibliography}{9}
+\bibitem{nas} E.~Naslund, \emph{Square-difference-free sets of exponent
+0.7580758}, 2026. \href{https://hexagonmath.org/2610.00151v1}{Hexagon 2610.00151v1}.
+\bibitem{chen} L.~Chen, \emph{Simultaneous local square-difference avoidance:
+predecessor compression, phase transitions, and moving cutoffs}, 2026.
+\href{https://github.com/Udkam/ruzsa-square-difference-research/tree/0f1d727226faf2e2922d5e8f5a22d21046144410}{Source 0f1d727}.
+\bibitem{tir} N.~Tiruviluamala, \emph{Exact rational/integer certificate for $C_{4b}$}, 2026.
+\href{https://github.com/theslyprofessor/opt-certs-2026-12/tree/059163751e408b5b9ebebb0ce750ddda023480d0/C_4b_v2}{Source 0591637}.
+\bibitem{don} A.~S.~Donahue, \emph{Finite checks for a candidate square-difference-free exponent}, v2.1 source, 2026.
+\href{https://github.com/0thernes/erdos142-sarkozy-4b-record/tree/308e891b7d7c6539805d0d82082cc7c1f99b5afd}{Source 308e891}.
+\end{thebibliography}
+\end{document}

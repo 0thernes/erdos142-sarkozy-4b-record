@@ -1,3 +1,9 @@
+# Computational all-N square-difference-free lower-bound candidate (v2.2 source)
+
+**Candidate (unrefereed; not an end-to-end Lean result):** α = 0.758076596813, exact fraction 758076596813/10^12. The [all-N paper](paper/CompositeBound.pdf) derives D(N)≥N^α/Q for a fixed finite Q, using independently checked composite schedules and exact rational budgets. The earlier v2.1 finite-evidence gap is addressed by the new actual doubled (19,23) interval replay and complete written interval-moment-to-integer transfer. [Reproduction instructions, source checks and scope](verification/allN/README.md). The reference source includes only our independent verification code and result receipts; retrieve the pinned third-party generator and base data from their credited source. No claim of a Lean theorem for the full bound, peer review, registry acceptance, or optimality.
+
+The remainder of this README reproduces the historical v2.1 evidence and its limitations. Those historical statements refer to v2.1, not the new computational candidate above; no prior source or result has been overwritten.
+
 # Finite checks for a candidate square-difference-free exponent (v2.1.0 source revision)
 
 [Research note (PDF)](paper/FiniteChecks.pdf) · [LaTeX](paper/FiniteChecks.tex) · [Lean declarations](lean/Sarkozy4bRecord.lean) · [Numerical verifier](verify_c4b_record.py) · [Certificate](c4b_cert.json)

@@ -1,0 +1,14 @@
+{
+  "zero_width": {
+    "exit": 1,
+    "diagnostic": "invalid exact interval"
+  },
+  "local_overlap": {
+    "exit": 1,
+    "diagnostic": "local cover interval conflict"
+  },
+  "truncation": {
+    "exit": 1,
+    "diagnostic": "invalid exact interval"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "source_sha256": "51a59b80579860c8f32cbb1dbbcd029a4c7cf5e18c80e4bf2dda7c57048f908b",
+  "direct_endpoint_comparisons": 10438,
+  "transform_comparisons": 3120,
+  "negative_controls": 1,
+  "forward": {
+    "span": 1000000014629546798274553148179668593860329669955,
+    "node_visits": [
+      24137569,
+      1419857,
+      83521,
+      4913,
+      289,
+      17,
+      1
+    ]
+  },
+  "backward": {
+    "span": 1000000014629546798274553148179668593860329669955,
+    "node_visits": [
+      24137569,
+      1419857,
+      83521,
+      4913,
+      289,
+      17,
+      1
+    ]
+  }
+}

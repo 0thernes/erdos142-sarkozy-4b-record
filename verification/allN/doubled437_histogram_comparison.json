@@ -1,0 +1,11 @@
+{
+  "independent_and_generated_numeric_match": true,
+  "generated_span": 999999999998468110,
+  "pinned_span": 999999999998391830,
+  "identical_rows_out_of_44941": 212,
+  "identical_low_high_count": 44915,
+  "generated_sha256": "0530662a5b91abce284569e6288a722ed460bba16fcfce9247cb59e5c5440f09",
+  "independent_sha256": "0530662a5b91abce284569e6288a722ed460bba16fcfce9247cb59e5c5440f09",
+  "pinned_decompressed_sha256": "deee6b261c41b3c4c4a767b2069eec37826ab4f7b0c0841c5b76bb0c8b9f0634",
+  "exact_intervals_sha256": "7b85c5aceef474571cbe40732413b54f5941e5576f238a793c583dba657e1d3e"
+}

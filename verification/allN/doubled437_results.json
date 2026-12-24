@@ -1,0 +1,13 @@
+{
+ "base_edges":2702644,
+ "covers":5985,
+ "records":13286025,
+ "span":999999999998468110,
+ "min_weight":69584397828,
+ "max_weight":5695662141580225,
+ "local_cover_checks":21815325,
+ "strict_block_checks":2612991,
+ "first_projection_checks":236353350,
+ "second_projection_checks":36056592,
+ "histogram_bins":44941
+}

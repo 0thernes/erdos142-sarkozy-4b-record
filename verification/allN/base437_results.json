@@ -1,0 +1,13 @@
+{
+  "vertices": 3645,
+  "unordered_pairs": 6641190,
+  "edges": 2702644,
+  "strict_both": 2612991,
+  "same_first": 20855,
+  "same_second": 68798,
+  "backwards": 0,
+  "forward_span": 10000000000000037,
+  "backward_span": 10000000000000037,
+  "min_weight": 2980413837811,
+  "max_weight": 467200188704230
+}

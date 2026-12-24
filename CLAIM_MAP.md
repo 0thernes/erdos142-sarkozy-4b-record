@@ -1,3 +1,14 @@
+# Claim map: v2.2 computational candidate
+
+| Claim | Evidence | Verification boundary |
+|---|---|---|
+| Depth-six (5,43) ordered intervals | `verification/allN/sweep215.py` | Actual full forward and reverse exact independent replay; kernel proof of final scalar not claimed. |
+| Doubled (19,23) regenerated intervals and moment | `verification/allN/doubled437_verify.cpp`, pinned source and reference hashes | Independent full exact geometry and reconstructed histogram; no third-party source rehosted; regeneration may differ. |
+| Actual nine-component budget at 0.758076596813 | `verification/allN/refined_candidate.json`, `refined_exact_budget_results.json`, portable replay | Positive nine margins with 93/10^15 budget surplus. |
+| All-N finite stopping, CRT and rank reversal | `paper/CompositeBound.tex` / PDF | Complete prose mathematical transfer with finite computational inputs; independent referee and end-to-end Lean work remain open. |
+| Stronger candidate vs full constant | Candidate lower bound, not exact constant | Starred/unrefereed, no marker removal or claimed priority. |
+
+## Historical v2.1 claim map
 # Claim map: v2.1.0 source revision
 
 | Statement | Evidence | Status |

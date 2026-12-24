@@ -1,12 +1,12 @@
 cff-version: 1.2.0
-title: "Finite checks for a candidate square-difference-free exponent"
-version: "2.1.0"
+title: "Computational all-N square-difference-free lower-bound candidate"
+version: "2.2.0"
 date-released: 2026-12-24
 message: "Cite this software with its exact Git revision. Use the archived tag when citing an earlier release."
 authors:
   - family-names: "Donahue"
     given-names: "Alexander Stephen"
     orcid: "https://orcid.org/0009-0006-8168-9648"
-    affiliation: "Independent Researcher, Spokane, WA, USA"
+    affiliation: "Independent Researcher"
 license: "Apache-2.0"
 repository-code: "https://github.com/0thernes/erdos142-sarkozy-4b-record"

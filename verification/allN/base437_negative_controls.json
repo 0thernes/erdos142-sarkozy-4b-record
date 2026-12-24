@@ -1,0 +1,18 @@
+{
+  "reorder": {
+    "exit": 1,
+    "diagnostic": "backward edge found"
+  },
+  "duplicate": {
+    "exit": 1,
+    "diagnostic": "duplicate"
+  },
+  "weight_zero": {
+    "exit": 1,
+    "diagnostic": "bad row"
+  },
+  "out_of_range": {
+    "exit": 1,
+    "diagnostic": "base19 digit"
+  }
+}
