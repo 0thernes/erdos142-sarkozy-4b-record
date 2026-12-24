@@ -1,0 +1,166 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.95in]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{lemma}{Lemma}
+\newcommand{\N}{\mathbb N}
+\title{A finite binary return-code bridge for interval-moment certificates}
+\author{Alexander Stephen Donahue\\
+\small Independent researcher; \href{https://orcid.org/0009-0006-8168-9648}{ORCID 0009-0006-8168-9648}}
+\date{24 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a finite extraction argument for the binary return dictionary in
+an existing candidate interval-moment certificate for square-difference-free
+sets. A strict normalized return moment yields a finite equal-length
+ordered interval alphabet in a power-of-four base. We independently
+replay the geometric and numerical inputs and formalize the weighted
+length-bucket extraction in Lean~4.36.0. This note does not establish
+the full nine-component asymptotic bound or mathematical priority.
+\end{abstract}
+
+\section{Finite dictionary geometry}
+Let
+\[
+ \alpha=\frac{7580765968129}{10^{13}},\qquad
+ f=\frac{154923172321260}{10^{15}}.
+\]
+A leaf consists of $(k,r,a,w)$ with $k\ge 1$, $0\le r<2\cdot4^k$ and
+$0\le a<a+w\le1$, and carries the interval $[a,a+w]$.
+Consider the two base-4 letters of length $k+1$ represented by the residues
+$r$ and $r+2\cdot4^k$ modulo $4^{k+1}$. Both carry the same increasing
+affine map $t\mapsto a+wt$.
+
+For distinct leaves $(k,r,a,w)$ and $(l,s,b,v)$ let $m=\min(k,l)$ and
+$d=(s-r)\bmod(2\cdot4^m)$. The dictionary satisfies:
+\begin{enumerate}
+\item $d\not\equiv0\pmod{4^m}$;
+\item if the 2-adic valuation of $d$ is even and its odd part is
+$1\pmod 8$, then $a+w\le b$.
+\end{enumerate}
+The first condition ensures prefix-freeness for different leaves, read
+from least significant digit upward. The two representatives of the
+same leaf also differ modulo $4^{k+1}$ and have equal length.
+
+\begin{lemma}[Concatenation preserves order]
+Fix a total base-4 length $h$. Distinct concatenations of dictionary
+letters of total length $h$ form an ordered interval alphabet modulo
+$4^h$ when each word receives the interval given by its composed affine
+maps, applied from low digits to high digits in composition order.
+\end{lemma}
+\begin{proof}
+Prefix-freeness gives unique parsing. Suppose two residues $X,Y$ satisfy
+$X+t^2\equiv Y\pmod{4^h}$, $X\ne Y$. Let $p$ be the common initial
+letter-prefix length. Since $4^p$ divides $t^2$, $2^p$ divides $t$.
+Dividing the congruence by $4^p$ yields a square congruence between the
+remaining suffixes modulo $4^{h-p}$. The first differing letters cannot
+be the two representatives of the same leaf: their difference modulo
+$4^{k+1}$ has odd 2-adic valuation $2k+1$, impossible for a square.
+For distinct leaves, reduce the congruence modulo $2\cdot4^m$. Their
+difference has valuation less than $2m$. If it is a square, the valuation
+is even and at most $2m-2$; the odd part modulo 8 is therefore determined
+by the available $2m+1$ bits and is 1. Condition~2 orders the two leaf
+intervals. Later affine maps remain within these intervals; the common
+prefix acts by an increasing map, so it preserves the order. Each
+word width is a product of the leaf widths.
+\end{proof}
+
+\section{Weighted extraction}
+Let $D=2^{128}$ and let $a_i$ be a nonnegative integer lower bound on
+$D4^{-\alpha(k_i+1)}w_i^f$ for each leaf $i$.
+Use two copies to represent the two lifts. Write
+\[
+ T=\sum_i 2a_i .
+\]
+\begin{lemma}[Strict finite length crossing]
+If $T>D$ and each word letter has length at most $L$, then for some
+finite number $n$ of concatenated letters and some common length
+$h\le nL$ the concatenations of exactly $n$ letters and total length
+$h$ have true width moment strictly greater than $4^{\alpha h}$.
+\end{lemma}
+\begin{proof}
+The sum of lower weights normalized by $D^n$ over all $n$-letter
+words equals $(T/D)^n$. Partition them by total length. At most $nL+1$
+lengths occur. Exponential growth eventually exceeds $nL+1$, so at
+least one bucket has normalized lower mass greater than 1. The true
+normalized moment in that bucket dominates the lower mass; multiplying
+by $4^{\alpha h}$ gives the claim.
+\end{proof}
+This argument only needs the finite dictionary. It does not assume
+exhaustion of a first-return tree. The resulting finite alphabet has
+positive widths below one.
+
+\section{Independent replay and formal boundary}
+The supplied independent checker verifies 392 leaves, 153,272 ordered
+distinct pairs and 49,061 precedence edges, together with 3,968 direct
+modular-square checks on shallow leaves and three rejection controls.
+Logarithms are bounded by the rational inverse-hyperbolic-tangent
+series with a geometric remainder. A positive Taylor sum and tail
+bound, followed by outward squaring and reciprocal rounding, enclose
+negative exponentials from below. All certificate arithmetic is exact.
+
+Grouping the 784 lifted letters into 28 lengths (from 2 through 29)
+gives
+\[
+\begin{split}
+ D&=340282366920938463463374607431768211456,\\
+ T&=340282366920940157728534807561431274360,\\
+ T-D&=1694265160200129663062904>0.
+\end{split}
+\]
+The checker also establishes an explicit, deliberately large bound
+$n=10^{16}$: the degree-30 binomial term already satisfies
+\[
+(n-29)^{30}(T-D)^{30}>(29n+1)30!D^{30}.
+\]
+Thus a common length exists
+at most $29\cdot10^{16}$. This is not an executable enumeration.
+
+Lean~4.36.0 verifies weighted-word mass conservation and the bin
+partition, yielding the declaration
+\begin{center}\small\texttt{ReturnCode.fixed\_length\_crossing}\end{center}
+The declaration
+\begin{center}\small\texttt{ReturnCode.binaryD28\_fixed\_length\_crossing}\end{center}
+instantiates the actual 28 integer lower masses; axiom audit shows
+only the standard axioms. The checker compares these masses against the
+Lean data. Lean does not yet formalize the transcendental enclosures
+or Lemma~1. The prefix geometry and the numerical-to-symbolic link
+are supplied by the mathematical argument and independent Python replay.
+
+\section{Limits and next obligations}
+The criterion of Naslund requires nine feasible interval alphabets with
+pairwise coprime square bases and admissible moment contributions whose
+sum strictly exceeds $\alpha$ \cite{naslund}. The binary component
+above is one part of that criterion. Independent reconstruction of the
+doubled $(19,23)$ schedule, a full independent depth-six sweep of the
+$(5,43)$ schedule, and assembly of the complete interval-moment construction
+remain obligations. We do not claim the candidate exponent as an established
+all-$N$ lower bound from this revision.
+
+\paragraph{Credit and reproduction.}
+We build on Naslund's interval-moment criterion, the finite return
+dictionary approach of Chen \cite{chen}, and the supplied data in the
+author's earlier candidate note \cite{don}. The exponential domination
+lemma is adapted from the author's Wave~8 Lean suite \cite{wave}. The
+existing doubled chord inputs are credited to Tiruviluamala \cite{tir}.
+OpenAI Dot assisted with the independent replay, proof drafting and
+formalization. Reproduction commands and exact source links are in the
+repository README and claim map.
+
+\begin{thebibliography}{9}
+\bibitem{naslund} E.~Naslund, \emph{Square-difference-free sets of exponent
+0.7580758}, 2026. \href{https://hexagonmath.org/2610.00151v1}{Hexagon 2610.00151v1}.
+\bibitem{chen} L.~Chen, \emph{Simultaneous local square-difference avoidance:
+predecessor compression, phase transitions, and moving cutoffs}, 2026.
+\href{https://github.com/Udkam/ruzsa-square-difference-research/tree/0f1d727226faf2e2922d5e8f5a22d21046144410}{Source at 0f1d727}.
+\bibitem{don} A.~S.~Donahue, \emph{Finite checks for a candidate square-difference-free exponent},
+v2.0.0, 2026.
+\href{https://github.com/0thernes/erdos142-sarkozy-4b-record/tree/8690942b39e473644168002ab7a9728642312319}{Source at 8690942}.
+\bibitem{wave} A.~S.~Donahue, \emph{Interval-moment CRT amplification framework},
+Wave~8 suite, 2026.
+\href{https://github.com/0thernes/erdos-142-dp1-behrend-sarkozy-crt-ag3-and-sa-duals/tree/416486b01fa50e87ffe1b598c9950ddb176c395f}{Source at 416486b}.
+\bibitem{tir} N.~Tiruviluamala, \emph{Exact rational/integer certificate for $C_{4b}$}, 2026.
+\href{https://github.com/theslyprofessor/opt-certs-2026-12/tree/059163751e408b5b9ebebb0ce750ddda023480d0/C_4b_v2}{Source at 0591637}.
+\end{thebibliography}
+\end{document}

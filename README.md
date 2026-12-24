@@ -1,4 +1,4 @@
-# Finite checks for a candidate square-difference-free exponent (v2.0.0)
+# Finite checks for a candidate square-difference-free exponent (v2.1.0 source revision)
 
 [Research note (PDF)](paper/FiniteChecks.pdf) · [LaTeX](paper/FiniteChecks.tex) · [Lean declarations](lean/Sarkozy4bRecord.lean) · [Numerical verifier](verify_c4b_record.py) · [Certificate](c4b_cert.json)
 
@@ -7,6 +7,19 @@ Let $D(N)$ be the largest size of a subset of $\{1,\ldots,N\}$ with no positive 
 $$\alpha=\frac{7580765968129}{10^{13}}=0.7580765968129.$$
 
 Version **2.0.0** combines our depth-6 $(5,43)$ Kikuchi–Markov word sweep ($17^6 = 24{,}137{,}569$ words) and depth-28 binary first-return dictionary ($392$ leaves, $49{,}061$ directed 2-adic constraints) with the globally optimized doubled $(19,23)$ grouped chord table `chords_437_v2.txt.gz` (attributed to Nakul Tiruviluamala `[Tir2026-4b-v2]`, building on Lejun Chen `[Chen2026]` and Eric Naslund `[Nas2026b]`). The checked facts include a positive surplus of nine rational weights and a finite computation on $17^6$ words. **The asymptotic lower bound remains unproved here.** Applying the capacity construction requires additional mathematical work. The evidence gives no resolution of Erdős #142, claim of priority, or certification of an optimization maximum.
+
+## New in v2.1.0: binary return bridge
+
+[Companion note (PDF)](paper/BinaryReturnBridge.pdf) · [LaTeX](paper/BinaryReturnBridge.tex) · [Claim map](CLAIM_MAP.md) · [Lean](lean/BinaryReturnCrossing.lean) · [Independent numerical replay](verification/binary_bridge.py)
+
+This revision does **not** change the candidate exponent or claim an improved established bound. It supplies an independent exact arithmetic and finite geometry replay of the binary component, plus a general Lean theorem proving strict mass crossing in a finite equal-length word bucket. The concrete 28-bin mass table is checked against the independent replay.
+
+- 392 leaves, 153,272 distinct directed pairs, 49,061 precedence edges, 3,968 direct modular-square checks at shallow depths, three rejected negative controls.
+- Lower normalized return mass exceeds one by at least 1694265160200129663062904 / 2^128.
+- The Lean theorem `ReturnCode.fixed_length_crossing` formalizes weighted words, exact length partition, mass conservation, and the resulting strict crossing; `ReturnCode.binaryD28_fixed_length_crossing` instantiates the 28 integer lower mass bins. Standard axioms only and no placeholders. The analytic enclosures and residue geometry are independently checked or proved in the companion note, not by these Lean declarations.
+- A finite search excludes 56 omitted primes p = 3 mod 4 through 709 from contributing a positive equal-width single-chain budget at the candidate exponent. It does not exclude composite alphabets or alternative interval schedules.
+
+The doubled (19,23) schedule, the depth-six (5,43) complete independent sweep, and the full interval-moment CRT instantiation still need additional verification/formalization. In particular, the nine-budget surplus is not itself a proof of a lower bound for integer square-difference-free sets. Earlier [v2.0.0](https://github.com/0thernes/erdos142-sarkozy-4b-record/tree/8690942b39e473644168002ab7a9728642312319) remains preserved.
 
 ## Evidence and limits
 
@@ -27,17 +40,20 @@ Use a clean checkout of the revision being cited, with Python 3.12+, GNU Coreuti
 set -eu
 sha256sum --strict -c CHECKSUMS.sha256
 python3 -I -B verify_c4b_record.py
+python3 -I -B verification/binary_bridge.py
+python3 -B verification/paley_omitted.py
 cd lean
 lake build
 python3 -I -B check_reports.py
 lake env leanchecker --fresh Sarkozy4bRecord
+lake env leanchecker --fresh BinaryReturnCrossing
 ~~~
 
 Expected numerical results include the exact largest path weight
 ~~~
 1000000014629546798274553148179668593860329669955
 ~~~
-and the surplus $3529/10^{15}$. All 14 negative controls must fail with the expected diagnostics. These include shifting part of the prime-3 allocation into a fictitious tenth budget, printing a decimal inconsistent with the fraction, and providing malformed JSON. The [Lean replay](lean/check_reports.py) also rejects six damaged transcripts and a proof containing a placeholder. A successful run checks the stated finite claims under the supplied inputs.
+and the surplus $3529/10^{15}$. All 14 negative controls must fail with the expected diagnostics. These include shifting part of the prime-3 allocation into a fictitious tenth budget, printing a decimal inconsistent with the fraction, and providing malformed JSON. Run the Python checks without optimized mode (`-O`); the independent replay uses assertions as checks. The [Lean replay](lean/check_reports.py) now checks 20 declaration reports, including three binary-crossing reports, and rejects six damaged transcripts and a proof containing a placeholder. A successful run checks the stated finite claims under the supplied inputs.
 
 To rebuild the accompanying note separately, install Tectonic and run the following command from the root.
 
@@ -55,4 +71,4 @@ Alexander Stephen Donahue ([ORCID](https://orcid.org/0009-0006-8168-9648)) is th
 - Eric Naslund wrote the separate [upstream manuscript and embedded data](naslund-5a83f417.tex), distributed under Apache-2.0. The checker reads its archived kernel, chains and automaton.
 - The doubled $(19,23)$ construction is attributed to [Lejun Chen's interleaved schedule](https://github.com/Udkam/ruzsa-square-difference-research/tree/0f1d727226faf2e2922d5e8f5a22d21046144410).
 - The globally optimized doubled $(19,23)$ grouped chord table `chords_437_v2.txt.gz` and the exact $2^{160}$-scale arithmetic verifier design are attributed to [Nakul Tiruviluamala's sarkozy-c4b repository](https://github.com/theslyprofessor/sarkozy-c4b) (`[Tir2026-4b-v2]`).
-- The project records assistance from Google DeepMind Antigravity with exploration, code and formalization. OpenAI Codex assisted with the v1.0.0 note, verification controls and replay. This research note makes no claim of peer review.
+- The project records assistance from Google DeepMind Antigravity with exploration, code and formalization. OpenAI Codex assisted with the v1.0.0 note, verification controls and replay. OpenAI Dot assisted with the v2.1.0 binary geometry replay, independent rational arithmetic checker and Lean weighted-length extraction proof. This research note makes no claim of peer review.

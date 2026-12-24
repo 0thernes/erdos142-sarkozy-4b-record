@@ -1,4 +1,5 @@
 import Sarkozy4bRecord
+import BinaryReturnCrossing
 
 #print axioms Sarkozy4bRecord.paley_chain_3_valid
 #print axioms Sarkozy4bRecord.paley_chain_7_valid
@@ -17,3 +18,7 @@ import Sarkozy4bRecord
 #print axioms Sarkozy4bRecord.strictly_beats_chen2026
 #print axioms Sarkozy4bRecord.strictly_beats_nutz2026
 #print axioms Sarkozy4bRecord.depth6_cardinality
+
+#print axioms ReturnCode.binaryD28_mass_certificate
+#print axioms ReturnCode.fixed_length_crossing
+#print axioms ReturnCode.binaryD28_fixed_length_crossing

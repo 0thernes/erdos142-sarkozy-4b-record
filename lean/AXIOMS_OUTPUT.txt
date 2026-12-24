@@ -15,3 +15,7 @@
 'Sarkozy4bRecord.strictly_beats_chen2026' does not depend on any axioms
 'Sarkozy4bRecord.strictly_beats_nutz2026' does not depend on any axioms
 'Sarkozy4bRecord.depth6_cardinality' does not depend on any axioms
+
+'ReturnCode.binaryD28_mass_certificate' depends on axioms: [propext]
+'ReturnCode.fixed_length_crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReturnCode.binaryD28_fixed_length_crossing' depends on axioms: [propext, Classical.choice, Quot.sound]

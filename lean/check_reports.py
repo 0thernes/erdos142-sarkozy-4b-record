@@ -7,7 +7,7 @@ import tempfile
 ROOT = Path(__file__).resolve().parent
 DRIVER = ROOT / "VerifyAxioms.lean"
 EXPECTED = ROOT / "AXIOMS_OUTPUT.txt"
-COUNT = 17
+COUNT = 20
 
 
 def lines(text):
@@ -31,9 +31,11 @@ def main():
         if row not in {
             f"'{name}' does not depend on any axioms",
             f"'{name}' depends on axioms: [propext, Quot.sound]",
+            f"'{name}' depends on axioms: [propext]",
+            f"'{name}' depends on axioms: [propext, Classical.choice, Quot.sound]",
         }:
             raise ValueError("Unexpected reference report " + row)
-    for file in (DRIVER, ROOT / "Sarkozy4bRecord.lean"):
+    for file in (DRIVER, ROOT / "Sarkozy4bRecord.lean", ROOT / "BinaryReturnCrossing.lean"):
         if re.search(r"(?m)^[ \t]*(sorry|admit|axiom|native_decide)\b", file.read_text(encoding="utf8")):
             raise ValueError("Forbidden command in " + file.name)
     bad = [f"'{targets[0]}' depends on axioms: [sorryAx]"]
